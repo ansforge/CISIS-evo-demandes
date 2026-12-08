@@ -134,7 +134,13 @@ body:
     id: impacts-justification
     attributes:
       label: Justification des impacts et intérêts
-      description: "Impacts sur les SI, intérêt pour l'écosystème, complexité, risques à ne pas faire, autres."
+      description: "Décrire et justifier les impacts et les intérêts de la demande."
+      placeholder: |
+        - Impacts sur les systèmes d'information :
+        - Intérêt pour l'écosystème :
+        - Estimation de la complexité :
+        - Risques à ne pas faire :
+        - Autre(s) intérêt(s) et/ou impact(s) identifié(s) :
     validations:
       required: true
 
@@ -161,20 +167,24 @@ body:
   # ───────────────────────── SECTION 2 — Syntaxique ─────────────────────────
   - type: markdown
     attributes:
-      value: "## 2. Expression de besoin syntaxique (à remplir si concerné)"
+      value: |
+        ## 2. Expression de besoin syntaxique (à remplir si concerné)
+
+        Si vous remplissez cette section, le cas d'usage et la problématique sont **obligatoires**.
 
   - type: textarea
     id: synt-cas-usage
     attributes:
       label: "Syntaxique — Cas d'usage"
       description: |
-            Décrivez le(s) cas d'usage métier dans le(s)quel(s) s'inscrit votre besoin, en particulier :
-            - les transmissions de contenu dématérialisées : quel acteur humain produit le contenu, quels acteurs (via un autre composant informatique) le reçoivent ou le consultent ensuite ;
-            - les actions réalisées via un composant informatique sur un autre composant informatique.
+        Cette section sert à donner une **vue globale du besoin**. Décrivez le(s) cas d'usage métier dans le(s)quel(s) s'inscrit votre besoin, en particulier :
+        - les **transmissions de contenu** dématérialisées : quel acteur humain produit le contenu, quels acteurs (via un autre composant informatique) le reçoivent ou le consultent ensuite ;
+        - les **actions réalisées via un composant informatique** sur un autre composant informatique.
 
-            ⚠️ Si les transmissions ou actions restent au sein d'un même composant ou logiciel, il s'agit probablement d'un besoin d'évolution logicielle et non d'interopérabilité.
+        Un cas d'usage peut être présenté sous la forme d'une petite histoire qui indique, si possible, quand un élément informatique est utilisé.
 
-    validations:  
+        ⚠️ Si les transmissions ou actions restent au sein d'un même composant ou logiciel, il s'agit probablement d'un besoin d'évolution logicielle et non d'interopérabilité.
+    validations:
       required: false
 
   - type: textarea
@@ -207,13 +217,18 @@ body:
   # ───────────────────────── SECTION 3 — Sémantique ─────────────────────────
   - type: markdown
     attributes:
-      value: "## 3. Expression de besoin sémantique (à remplir si concerné)"
+      value: |
+        ## 3. Expression de besoin sémantique (à remplir si concerné)
+
+        Si vous remplissez cette section, tous ses champs sont **obligatoires**.
 
   - type: textarea
     id: sem-cas-usage
     attributes:
       label: "Sémantique — Cas d'usage"
-      description: "Comment la ressource est/sera utilisée (production de soins, coordination, pilotage, exploitation de données)."
+      description: |
+        Cette section sert à donner une **vue globale du besoin**. Décrivez le(s) cas d'usage métier dans le(s)quel(s) s'inscrit votre besoin, en détaillant comment est utilisée actuellement et/ou sera utilisée la ressource sémantique.
+        Si possible, présentez-le(s) sous la forme d'un scénario selon les thématiques : production de soins, coordination interprofessionnelle, pilotage, exploitation de données.
     validations:
       required: false
 
@@ -221,6 +236,10 @@ body:
     id: sem-problematique
     attributes:
       label: "Sémantique — Problématique (situation actuelle vs cible, besoin en ressources)"
+      description: |
+        À partir du cas d'usage, expliquer la **problématique rencontrée** en termes d'interopérabilité que cette demande résoudrait. Décrire :
+        - la situation actuelle et la situation cible ;
+        - le besoin en ressources sémantiques (domaine de connaissance cible, terminologie vs jeux de valeurs, alignements).
     validations:
       required: false
 
@@ -228,6 +247,7 @@ body:
     id: sem-up
     attributes:
       label: "Sémantique — Unité de production connue ?"
+      description: "L'Unité de production (UP) assure une activité de gestion (production, maintenance, diffusion, formation) d'une ressource sémantique selon des modalités documentées et sécurisées."
       options:
         - "Sans objet"
         - "Je connais l'unité de production"
@@ -238,7 +258,8 @@ body:
   - type: textarea
     id: sem-up-detail
     attributes:
-      label: "Sémantique — Détails unité de production (organisme, composition équipe ; pas de noms de personnes)"
+      label: "Sémantique — Détails unité de production (nom de l'UP, organisme, composition de l'équipe ; pas de noms de personnes)"
+      description: "Composition de l'équipe de production : comité scientifique, technique, MOE…"
     validations:
       required: false
 
@@ -246,6 +267,7 @@ body:
     id: sem-politique
     attributes:
       label: "Sémantique — Politique de gestion existante ?"
+      description: "La politique de gestion est un document spécifiant les modalités de gestion d'une ressource sémantique par l'Unité de production."
       options:
         - "Sans objet"
         - "Oui"
@@ -270,6 +292,9 @@ body:
     id: sem-acces
     attributes:
       label: "Sémantique — Licence précisée + modalités d'accès (si licence autre que LOV2)"
+      description: |
+        Si la ressource est soumise à une licence, préciser laquelle. En cas d'utilisation d'une licence autre que la LOV2, expliquer les modalités d'accès (exemple : traçabilité des utilisateurs avec un mode connecté, etc.).
+        LOV2 : Licence ouverte, prévue par la loi pour une République numérique et fixée par décret, figurant sur la [liste des licences](https://www.data.gouv.fr/fr/pages/legal/licences/) pouvant être utilisées par les administrations pour la réutilisation des informations publiques.
     validations:
       required: false
 
@@ -291,6 +316,7 @@ body:
     id: sem-maturite
     attributes:
       label: "Sémantique — Niveau de maturité"
+      description: "Niveau de maturité de la structure de la ressource. Si « En usage » ou « En test », détaillez le cas d'usage dans le champ « Cas d'usage » ci-dessus."
       options:
         - "Sans objet"
         - "En construction"
@@ -305,6 +331,7 @@ body:
     id: sem-interactions
     attributes:
       label: "Sémantique — Interactions avec d'autres ressources (lesquelles ?)"
+      description: "La ressource a-t-elle des interactions/liens avec d'autres ressources sémantiques ? Répondre Oui, Non ou Je ne sais pas ; si oui, préciser lesquelles."
     validations:
       required: false
 
@@ -326,13 +353,19 @@ body:
     id: sem-attentes
     attributes:
       label: "Sémantique — Attentes vis-à-vis de l'ANS (AMOA, publication, autres) + fréquence de mise à jour"
+      placeholder: |
+        Niveau d'attente : assistance à maîtrise d'ouvrage / publication de la ressource / autre (préciser)
+        Fréquence de mise à jour envisagée : mensuelle / annuelle / autre (préciser)
     validations:
       required: false
 
   # ───────────────────────── SECTION 4 — Connaissance médicale ─────────────────────────
   - type: markdown
     attributes:
-      value: "## 4. Publication de connaissance médicale (à remplir si concerné)"
+      value: |
+        ## 4. Expression de besoin en publication de connaissance médicale (à remplir si concerné)
+
+        Si vous remplissez cette section, le cas d'usage est **obligatoire**.
 
   - type: dropdown
     id: cm-nature
@@ -340,17 +373,19 @@ body:
       label: "Connaissance médicale — Nature"
       multiple: true
       options:
-        - "Standardisation d'un GBPC"
+        - "Standardisation d'un Guide de Bonnes Pratiques Cliniques (GBPC)"
         - "Développement d'une bibliothèque CQL"
-        - "Déploiement de bibliothèques CQL en SADC (CDS Hooks)"
+        - "Déploiement de bibliothèques CQL en Système d'Aide à la Décision Clinique (SADC) avec CDS Hooks"
     validations:
       required: false
 
   - type: textarea
     id: cm-cas-usage
     attributes:
-      label: "Connaissance médicale — Cas d'usage (acteurs, flux, composants ; UML conseillé)"
-      description: "Méthode : https://ansforge.github.io/CISIS-doctrine-gouvernance/pages/docs/elaboration.html — joignez les diagrammes en images sans données personnelles."
+      label: "Connaissance médicale — Cas d'usage (acteurs, flux, composants ; diagrammes UML attendus)"
+      description: |
+        Cette section sert à donner une **vue globale du besoin**. Le cas d'usage métier doit être décrit avec des **diagrammes de cas d'utilisation UML**, agrémentés d'autres diagrammes UML et/ou d'une description textuelle. La description doit préciser au minimum : les acteurs, les flux entre les acteurs, les composants logiciels.
+        Suivez la [méthode d'élaboration des échanges fonctionnels](https://ansforge.github.io/CISIS-doctrine-gouvernance/pages/docs/elaboration.html). Joignez les diagrammes en images, sans données personnelles.
     validations:
       required: false
 
@@ -371,7 +406,7 @@ body:
     id: documents
     attributes:
       label: Documents complémentaires (liste)
-      description: "Les documents contenant des données personnelles/sensibles sont à transmettre par e-mail, pas joints ici."
+      description: "Listez les documents utiles à l'instruction (ex. : document de spécifications, description détaillée de la problématique d'interopérabilité). Les documents contenant des données personnelles/sensibles sont à transmettre par e-mail, pas joints ici."
     validations:
       required: false
 
