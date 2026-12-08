@@ -35,14 +35,15 @@ body:
     id: porteur-organisation
     attributes:
       label: Organisation porteuse du besoin
-      description: Organisation uniquement. Coordonnées du porteur à transmettre par e-mail.
+      description: "Organisation uniquement. Coordonnées du porteur à transmettre par e-mail. Le porteur de besoins sera le correspondant principal de l'ANS pour tout échange durant l’analyse de votre demande et, le cas échéant, le traitement de celle-ci. Son implication dans le processus est primordiale."
     validations:
       required: true
 
   - type: input
     id: sponsors
     attributes:
-      label: Organismes sponsors
+      label: Sponsors
+      description: "Organismes qui appuient et soutiennent la demande du porteur du besoin."
     validations:
       required: true
 
@@ -50,13 +51,15 @@ body:
     id: parties-prenantes
     attributes:
       label: Parties prenantes (optionnel)
+      description: "Autres acteurs impliqués dans l'expression du besoin." 
     validations:
       required: false
 
   - type: dropdown
     id: cadre-projet
     attributes:
-      label: Cadre projet/programme national ou international ?
+      label: Contexte du besoin: projet/programme national ou international
+      description: "Ce besoin s’inscrit-il dans le cadre d’un projet ou d’un programme national et/ou international ?"
       options:
         - "Non"
         - "Oui (préciser ci-dessous)"
@@ -66,14 +69,14 @@ body:
   - type: textarea
     id: cadre-projet-detail
     attributes:
-      label: Précisions sur le cadre projet (références, textes de loi…)
+      label: Précisions sur le contexte du besoin (références, textes de loi…)
     validations:
       required: false
 
   - type: dropdown
     id: complement-instruction
     attributes:
-      label: Complément d'une demande déjà en instruction à l'ANS ?
+      label: Complément d'une demande précédente ou déjà en instruction apr l'ANS ?
       options:
         - "Non"
         - "Oui (préciser ci-dessous)"
@@ -83,7 +86,7 @@ body:
   - type: textarea
     id: complement-detail
     attributes:
-      label: Références de la demande complétée (optionnel)
+      label: Références de la demande ou des travaux en cours d'instruction (optionnel)
     validations:
       required: false
 
@@ -91,6 +94,7 @@ body:
     id: contraintes-delai
     attributes:
       label: Délai et contraintes projet (optionnel)
+      description: "Indiquer ici si vous avez des contraintes de délai à prendre en compte pour le traitement de votre demande (jalons projet, contraintes réglementaires, etc.)"
     validations:
       required: false
 
@@ -163,14 +167,21 @@ body:
     id: synt-cas-usage
     attributes:
       label: "Syntaxique — Cas d'usage"
-      description: "Transmissions de contenu dématérialisées et/ou actions entre composants informatiques. Sous forme de scénario si possible."
-    validations:
+      description: |
+            Décrivez le(s) cas d'usage métier dans le(s)quel(s) s'inscrit votre besoin, en particulier :
+            - les transmissions de contenu dématérialisées : quel acteur humain produit le contenu, quels acteurs (via un autre composant informatique) le reçoivent ou le consultent ensuite ;
+            - les actions réalisées via un composant informatique sur un autre composant informatique.
+
+            ⚠️ Si les transmissions ou actions restent au sein d'un même composant ou logiciel, il s'agit probablement d'un besoin d'évolution logicielle et non d'interopérabilité.
+
+    validations:  
       required: false
 
   - type: textarea
     id: synt-problematique
     attributes:
       label: "Syntaxique — Problématique d'interopérabilité"
+      description: "À partir du cas d’usage, expliquer la problématique rencontrée en termes d’interopérabilité."
     validations:
       required: false
 
@@ -178,7 +189,18 @@ body:
     id: synt-echanges
     attributes:
       label: "Syntaxique — Description des échanges entre systèmes (optionnel)"
-      description: "Modules, rôles, interactions. Pour chaque échange : module source, destinataire, objectif, données transmises, prérequis/déclencheurs, actions, volume."
+      description: "À partir du(des) cas d’usage métier décrit(s), lister les différents modules des Systèmes d’Information intervenant dans les échanges. Décrire le rôle de chaque module et ses interactions avec les autres modules. Si connus, donner des éléments quantitatifs : indications de volumes, de répartition géographique, de fréquence, etc."
+      placehoder: |
+        Exemple : module « Création de documents médicaux »
+
+        Description d'échanges entre deux modules
+        - Module source :
+        - Module destinataire :
+        - Objectif général :
+        - Principales données transmises :
+        - Prérequis et évènement(s) déclencheur(s) :
+        - Action(s) déclenchée(s) :
+        - Volume des échanges :
     validations:
       required: false
 
