@@ -58,7 +58,7 @@ body:
   - type: dropdown
     id: cadre-projet
     attributes:
-      label: Contexte du besoin: projet/programme national ou international
+      label: "Contexte du besoin : projet/programme national ou international"
       description: "Ce besoin s’inscrit-il dans le cadre d’un projet ou d’un programme national et/ou international ?"
       options:
         - "Non"
@@ -76,7 +76,7 @@ body:
   - type: dropdown
     id: complement-instruction
     attributes:
-      label: Complément d'une demande précédente ou déjà en instruction apr l'ANS ?
+      label: Complément d'une demande précédente ou déjà en instruction par l'ANS ?
       options:
         - "Non"
         - "Oui (préciser ci-dessous)"
@@ -190,7 +190,7 @@ body:
     attributes:
       label: "Syntaxique — Description des échanges entre systèmes (optionnel)"
       description: "À partir du(des) cas d’usage métier décrit(s), lister les différents modules des Systèmes d’Information intervenant dans les échanges. Décrire le rôle de chaque module et ses interactions avec les autres modules. Si connus, donner des éléments quantitatifs : indications de volumes, de répartition géographique, de fréquence, etc."
-      placehoder: |
+      placeholder: |
         Exemple : module « Création de documents médicaux »
 
         Description d'échanges entre deux modules
