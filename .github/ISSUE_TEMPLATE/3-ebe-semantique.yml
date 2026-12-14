@@ -1,5 +1,5 @@
-name: "(CI-SIS) EBE — Besoin sémantique"
-description: "Étape 2 : description du besoin sémantique, en sous-issue d'une demande [EBE]."
+name: "Étape 2 — Besoin sémantique (à ouvrir depuis le lien de votre demande EBE)"
+description: "Ne pas utiliser directement : créez d'abord une demande « (CI-SIS) Expression de besoin d'interopérabilité », puis suivez le lien proposé dans son commentaire."
 title: "[EBE-SEM]: "
 labels: ["EBE", "Sémantique"]
 body:

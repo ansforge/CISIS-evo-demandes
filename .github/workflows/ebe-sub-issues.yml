@@ -32,9 +32,9 @@ jobs:
             };
 
             const SECTIONS = {
-              "Syntaxique": { template: "ebe-syntaxique.yml", prefix: "EBE-SYNT" },
-              "Sémantique": { template: "ebe-semantique.yml", prefix: "EBE-SEM" },
-              "Connaissance médicale": { template: "ebe-connaissance-medicale.yml", prefix: "EBE-CM" },
+              "Syntaxique": { template: "2-ebe-syntaxique.yml", prefix: "EBE-SYNT" },
+              "Sémantique": { template: "3-ebe-semantique.yml", prefix: "EBE-SEM" },
+              "Connaissance médicale": { template: "4-ebe-connaissance-medicale.yml", prefix: "EBE-CM" },
             };
 
             // ── 1. Issue parente
