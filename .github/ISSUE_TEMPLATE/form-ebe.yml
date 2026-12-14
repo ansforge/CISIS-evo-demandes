@@ -1,4 +1,4 @@
-name: "(CI-SIS) Expression de besoin d'interopérabilité (option B)"
+name: "(CI-SIS) Expression de besoin d'interopérabilité"
 description: "Formulaire unique : description générale + sections syntaxique / sémantique / connaissance médicale selon le besoin."
 title: "[EBE]: "
 labels: ["EBE"]
@@ -25,13 +25,6 @@ body:
       value: "## 1. Description générale du besoin (obligatoire)"
 
   - type: input
-    id: titre
-    attributes:
-      label: Titre du besoin
-    validations:
-      required: true
-
-  - type: input
     id: porteur-organisation
     attributes:
       label: Organisation porteuse du besoin
@@ -55,40 +48,20 @@ body:
     validations:
       required: false
 
-  - type: dropdown
+  - type: textarea
     id: cadre-projet
     attributes:
       label: "Contexte du besoin : projet/programme national ou international"
-      description: "Ce besoin s’inscrit-il dans le cadre d’un projet ou d’un programme national et/ou international ?"
-      options:
-        - "Non"
-        - "Oui (préciser ci-dessous)"
+      description: "Ce besoin s'inscrit-il dans le cadre d'un projet ou d'un programme national et/ou international ? Si oui merci de préciser (références, textes de loi…)."
     validations:
       required: true
 
   - type: textarea
-    id: cadre-projet-detail
-    attributes:
-      label: Précisions sur le contexte du besoin (références, textes de loi…)
-    validations:
-      required: false
-
-  - type: dropdown
     id: complement-instruction
     attributes:
-      label: Complément d'une demande précédente ou déjà en instruction par l'ANS ?
-      options:
-        - "Non"
-        - "Oui (préciser ci-dessous)"
+      label: Complément d'une demande précédente ou déjà en instruction par l'ANS ? Si oui merci de préciser la référence de la demande.
     validations:
       required: true
-
-  - type: textarea
-    id: complement-detail
-    attributes:
-      label: Références de la demande ou des travaux en cours d'instruction (optionnel)
-    validations:
-      required: false
 
   - type: textarea
     id: contraintes-delai
@@ -97,38 +70,6 @@ body:
       description: "Indiquer ici si vous avez des contraintes de délai à prendre en compte pour le traitement de votre demande (jalons projet, contraintes réglementaires, etc.)"
     validations:
       required: false
-
-  - type: dropdown
-    id: impact-systemes
-    attributes:
-      label: "Impact sur les systèmes (1 = faible … 5 = fort)"
-      options: ["1", "2", "3", "4", "5"]
-    validations:
-      required: true
-
-  - type: dropdown
-    id: interet-ecosysteme
-    attributes:
-      label: "Intérêt pour l'écosystème (1 = faible … 5 = fort)"
-      options: ["1", "2", "3", "4", "5"]
-    validations:
-      required: true
-
-  - type: dropdown
-    id: complexite
-    attributes:
-      label: "Estimation de la complexité (1 = faible … 5 = fort)"
-      options: ["1", "2", "3", "4", "5"]
-    validations:
-      required: true
-
-  - type: dropdown
-    id: risque
-    attributes:
-      label: "Risque à ne pas faire (1 = faible … 5 = fort)"
-      options: ["1", "2", "3", "4", "5"]
-    validations:
-      required: true
 
   - type: textarea
     id: impacts-justification
@@ -142,25 +83,12 @@ body:
         - Risques à ne pas faire :
         - Autre(s) intérêt(s) et/ou impact(s) identifié(s) :
     validations:
-      required: true
+      required: false
 
   - type: textarea
     id: synthese
     attributes:
       label: Synthèse du besoin (quelques lignes)
-    validations:
-      required: true
-
-  - type: dropdown
-    id: nature
-    attributes:
-      label: Nature du besoin
-      description: Cochez la/les section(s) que vous remplissez ci-dessous.
-      multiple: true
-      options:
-        - "Syntaxique (section 2)"
-        - "Sémantique (section 3)"
-        - "Connaissance médicale (section 4)"
     validations:
       required: true
 
@@ -184,14 +112,6 @@ body:
         Un cas d'usage peut être présenté sous la forme d'une petite histoire qui indique, si possible, quand un élément informatique est utilisé.
 
         ⚠️ Si les transmissions ou actions restent au sein d'un même composant ou logiciel, il s'agit probablement d'un besoin d'évolution logicielle et non d'interopérabilité.
-    validations:
-      required: false
-
-  - type: textarea
-    id: synt-problematique
-    attributes:
-      label: "Syntaxique — Problématique d'interopérabilité"
-      description: "À partir du cas d’usage, expliquer la problématique rencontrée en termes d’interopérabilité."
     validations:
       required: false
 
@@ -243,23 +163,13 @@ body:
     validations:
       required: false
 
-  - type: dropdown
+  - type: textarea
     id: sem-up
     attributes:
-      label: "Sémantique — Unité de production connue ?"
-      description: "L'Unité de production (UP) assure une activité de gestion (production, maintenance, diffusion, formation) d'une ressource sémantique selon des modalités documentées et sécurisées."
-      options:
-        - "Sans objet"
-        - "Je connais l'unité de production"
-        - "Je ne connais pas l'unité de production"
-    validations:
-      required: false
-
-  - type: textarea
-    id: sem-up-detail
-    attributes:
-      label: "Sémantique — Détails unité de production (nom de l'UP, organisme, composition de l'équipe ; pas de noms de personnes)"
-      description: "Composition de l'équipe de production : comité scientifique, technique, MOE…"
+      label: "Sémantique — Unité de production (nom de l'UP, organisme, composition de l'équipe ; pas de noms de personnes)"
+      description: |
+        L'Unité de production (UP) assure une activité de gestion (production, maintenance, diffusion, formation) d'une ressource sémantique selon des modalités documentées et sécurisées.
+        Si vous connaissez l'UP, précisez son nom, l'organisme et la composition de l'équipe de production (comité scientifique, technique, MOE…). Sinon, indiquez « Inconnue » ou « Sans objet ».
     validations:
       required: false
 
@@ -276,24 +186,12 @@ body:
     validations:
       required: false
 
-  - type: dropdown
+  - type: textarea
     id: sem-licence
     attributes:
-      label: "Sémantique — Soumise à une licence ?"
-      options:
-        - "Sans objet"
-        - "Oui"
-        - "Non"
-        - "Je ne sais pas"
-    validations:
-      required: false
-
-  - type: textarea
-    id: sem-acces
-    attributes:
-      label: "Sémantique — Licence précisée + modalités d'accès (si licence autre que LOV2)"
+      label: "Sémantique — Licence et modalités d'accès (si licence autre que LOV2)"
       description: |
-        Si la ressource est soumise à une licence, préciser laquelle. En cas d'utilisation d'une licence autre que la LOV2, expliquer les modalités d'accès (exemple : traçabilité des utilisateurs avec un mode connecté, etc.).
+        Indiquer si la ressource est soumise à une licence (Oui / Non / Je ne sais pas / Sans objet) et, le cas échéant, préciser laquelle. En cas d'utilisation d'une licence autre que la LOV2, expliquer les modalités d'accès (exemple : traçabilité des utilisateurs avec un mode connecté, etc.).
         LOV2 : Licence ouverte, prévue par la loi pour une République numérique et fixée par décret, figurant sur la [liste des licences](https://www.data.gouv.fr/fr/pages/legal/licences/) pouvant être utilisées par les administrations pour la réutilisation des informations publiques.
     validations:
       required: false
@@ -339,13 +237,6 @@ body:
     id: sem-langues
     attributes:
       label: "Sémantique — Langues (Français et/ou autres, préciser)"
-    validations:
-      required: false
-
-  - type: textarea
-    id: sem-utilisateurs
-    attributes:
-      label: "Sémantique — Utilisateurs de la ressource (types, pas de personnes nommées)"
     validations:
       required: false
 
