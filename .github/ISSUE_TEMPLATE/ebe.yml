@@ -1,0 +1,135 @@
+name: "(CI-SIS) Votre expression de besoin d'interopérabilité"
+description: "Étape 1 : description générale du besoin. Les besoins syntaxique, sémantique ou de connaissance médicale sont décrits ensuite dans des sous-issues."
+title: "[EBE]: "
+labels: ["EBE"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Formulaire d'expression de besoin d'interopérabilité — CI-SIS
+
+        Votre demande se fait en **deux étapes** :
+        1. Ce formulaire décrit le besoin de manière générale (section 1) et sa nature.
+        2. Une fois l'issue créée, un commentaire automatique vous propose un lien vers le formulaire de chaque nature cochée (syntaxique, sémantique, connaissance médicale). Chacun crée une **sous-issue** rattachée à celle-ci.
+
+        > [!CAUTION]
+        > **Protection des données personnelles (RGPD)**
+        > Une issue GitHub est **publique**. **Ne renseignez ici aucune donnée à
+        > caractère personnel** (nom, prénom, e-mail nominatif, téléphone), ni pour
+        > vous, ni pour les sponsors ou parties prenantes. Désignez les acteurs par
+        > **organisation** et **rôle** uniquement.
+
+  # ───────────────────────── SECTION 1 — Description générale ─────────────────────────
+  - type: markdown
+    attributes:
+      value: "## 1. Description générale du besoin (obligatoire)"
+
+  - type: input
+    id: porteur-organisation
+    attributes:
+      label: Organisation porteuse du besoin
+      description: "Organisation uniquement. Coordonnées du porteur à transmettre par e-mail. Le porteur de besoins sera le correspondant principal de l'ANS pour tout échange durant l’analyse de votre demande et, le cas échéant, le traitement de celle-ci. Son implication dans le processus est primordiale."
+    validations:
+      required: true
+
+  - type: input
+    id: sponsors
+    attributes:
+      label: Sponsors
+      description: "Organismes qui appuient et soutiennent la demande du porteur du besoin."
+    validations:
+      required: true
+
+  - type: input
+    id: parties-prenantes
+    attributes:
+      label: Parties prenantes (optionnel)
+      description: "Autres acteurs impliqués dans l'expression du besoin." 
+    validations:
+      required: false
+
+  - type: textarea
+    id: cadre-projet
+    attributes:
+      label: "Contexte du besoin : projet/programme national ou international"
+      description: "Ce besoin s'inscrit-il dans le cadre d'un projet ou d'un programme national et/ou international ? Si oui merci de préciser (références, textes de loi…)."
+    validations:
+      required: true
+
+  - type: textarea
+    id: complement-instruction
+    attributes:
+      label: Complément d'une demande précédente ou déjà en instruction par l'ANS ? Si oui merci de préciser la référence de la demande.
+    validations:
+      required: true
+
+  - type: textarea
+    id: contraintes-delai
+    attributes:
+      label: Délai et contraintes projet (optionnel)
+      description: "Indiquer ici si vous avez des contraintes de délai à prendre en compte pour le traitement de votre demande (jalons projet, contraintes réglementaires, etc.)"
+    validations:
+      required: false
+
+  - type: textarea
+    id: impacts-justification
+    attributes:
+      label: Justification des impacts et intérêts
+      description: "Décrire et justifier les impacts et les intérêts de la demande."
+      placeholder: |
+        - Impacts sur les systèmes d'information :
+        - Intérêt pour l'écosystème :
+        - Estimation de la complexité :
+        - Risques à ne pas faire :
+        - Autre(s) intérêt(s) et/ou impact(s) identifié(s) :
+    validations:
+      required: false
+
+  - type: textarea
+    id: synthese
+    attributes:
+      label: Synthèse du besoin (quelques lignes)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: nature
+    attributes:
+      label: Nature du besoin
+      description: "Cochez la ou les natures de votre besoin. Après création de cette issue, un commentaire automatique vous donnera un lien vers le formulaire de chaque nature cochée."
+      multiple: true
+      options:
+        - "Syntaxique"
+        - "Sémantique"
+        - "Connaissance médicale"
+    validations:
+      required: true
+
+  # ───────────────────────── SECTION 5 — Compléments ─────────────────────────
+  - type: markdown
+    attributes:
+      value: "## 5. Informations complémentaires (optionnel)"
+
+  - type: textarea
+    id: commentaires
+    attributes:
+      label: Commentaires
+      description: "Tout élément essentiel non renseigné ci-dessus (ex. impact en cas de non prise en compte dans le CI-SIS)."
+    validations:
+      required: false
+
+  - type: textarea
+    id: documents
+    attributes:
+      label: Documents complémentaires (liste)
+      description: "Listez les documents utiles à l'instruction (ex. : document de spécifications, description détaillée de la problématique d'interopérabilité). Les documents contenant des données personnelles/sensibles sont à transmettre par e-mail, pas joints ici."
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: rgpd
+    attributes:
+      label: Confirmation RGPD
+      options:
+        - label: "Je confirme n'avoir saisi aucune donnée à caractère personnel dans cette issue, et transmettre les coordonnées des acteurs par e-mail à ci-sis@esante.gouv.fr."
+          required: true
