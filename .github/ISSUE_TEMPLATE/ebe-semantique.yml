@@ -1,0 +1,149 @@
+name: "(CI-SIS) EBE — Besoin sémantique"
+description: "Étape 2 : description du besoin sémantique, en sous-issue d'une demande [EBE]."
+title: "[EBE-SEM]: "
+labels: ["EBE", "Sémantique"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Expression de besoin sémantique — CI-SIS
+
+        Cette issue sera automatiquement rattachée comme **sous-issue** de votre demande générale.
+
+        > [!CAUTION]
+        > **Protection des données personnelles (RGPD)**
+        > Une issue GitHub est **publique**. **Ne renseignez ici aucune donnée à
+        > caractère personnel** (nom, prénom, e-mail nominatif, téléphone), ni pour
+        > vous, ni pour les sponsors ou parties prenantes. Désignez les acteurs par
+        > **organisation** et **rôle** uniquement.
+
+  - type: input
+    id: issue-parente
+    attributes:
+      label: Issue parente
+      description: "Numéro de l'issue « [EBE] » de votre demande générale, par exemple #123. Il est pré-rempli si vous venez du lien proposé dans cette issue."
+      placeholder: "#123"
+    validations:
+      required: true
+
+  # ───────────────────────── SECTION 3 — Sémantique ─────────────────────────
+  - type: markdown
+    attributes:
+      value: |
+        ## 3. Expression de besoin sémantique
+
+  - type: textarea
+    id: sem-cas-usage
+    attributes:
+      label: "Sémantique — Cas d'usage"
+      description: |
+        Cette section sert à donner une **vue globale du besoin**. Décrivez le(s) cas d'usage métier dans le(s)quel(s) s'inscrit votre besoin, en détaillant comment est utilisée actuellement et/ou sera utilisée la ressource sémantique.
+        Si possible, présentez-le(s) sous la forme d'un scénario selon les thématiques : production de soins, coordination interprofessionnelle, pilotage, exploitation de données.
+    validations:
+      required: true
+
+  - type: textarea
+    id: sem-problematique
+    attributes:
+      label: "Sémantique — Problématique (situation actuelle vs cible, besoin en ressources)"
+      description: |
+        À partir du cas d'usage, expliquer la **problématique rencontrée** en termes d'interopérabilité que cette demande résoudrait. Décrire :
+        - la situation actuelle et la situation cible ;
+        - le besoin en ressources sémantiques (domaine de connaissance cible, terminologie vs jeux de valeurs, alignements).
+    validations:
+      required: true
+
+  - type: textarea
+    id: sem-up
+    attributes:
+      label: "Sémantique — Unité de production (nom de l'UP, organisme, composition de l'équipe ; pas de noms de personnes)"
+      description: |
+        L'Unité de production (UP) assure une activité de gestion (production, maintenance, diffusion, formation) d'une ressource sémantique selon des modalités documentées et sécurisées.
+        Si vous connaissez l'UP, précisez son nom, l'organisme et la composition de l'équipe de production (comité scientifique, technique, MOE…). Sinon, indiquez « Inconnue » ou « Sans objet ».
+    validations:
+      required: true
+
+  - type: dropdown
+    id: sem-politique
+    attributes:
+      label: "Sémantique — Politique de gestion existante ?"
+      description: "La politique de gestion est un document spécifiant les modalités de gestion d'une ressource sémantique par l'Unité de production."
+      options:
+        - "Sans objet"
+        - "Oui"
+        - "Non"
+        - "Je ne sais pas"
+    validations:
+      required: true
+
+  - type: textarea
+    id: sem-licence
+    attributes:
+      label: "Sémantique — Licence et modalités d'accès (si licence autre que LOV2)"
+      description: |
+        Indiquer si la ressource est soumise à une licence (Oui / Non / Je ne sais pas / Sans objet) et, le cas échéant, préciser laquelle. En cas d'utilisation d'une licence autre que la LOV2, expliquer les modalités d'accès (exemple : traçabilité des utilisateurs avec un mode connecté, etc.).
+        LOV2 : Licence ouverte, prévue par la loi pour une République numérique et fixée par décret, figurant sur la [liste des licences](https://www.data.gouv.fr/fr/pages/legal/licences/) pouvant être utilisées par les administrations pour la réutilisation des informations publiques.
+    validations:
+      required: true
+
+  - type: input
+    id: sem-format
+    attributes:
+      label: "Sémantique — Format actuel (Excel, PDF, Access…)"
+    validations:
+      required: true
+
+  - type: input
+    id: sem-volumetrie
+    attributes:
+      label: "Sémantique — Volumétrie estimée (nombre de concepts codés)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: sem-maturite
+    attributes:
+      label: "Sémantique — Niveau de maturité"
+      description: "Niveau de maturité de la structure de la ressource. Si « En usage » ou « En test », détaillez le cas d'usage dans le champ « Cas d'usage » ci-dessus."
+      options:
+        - "Sans objet"
+        - "En construction"
+        - "Stabilisée"
+        - "En usage"
+        - "En test"
+        - "Je ne sais pas"
+    validations:
+      required: true
+
+  - type: textarea
+    id: sem-interactions
+    attributes:
+      label: "Sémantique — Interactions avec d'autres ressources (lesquelles ?)"
+      description: "La ressource a-t-elle des interactions/liens avec d'autres ressources sémantiques ? Répondre Oui, Non ou Je ne sais pas ; si oui, préciser lesquelles."
+    validations:
+      required: true
+
+  - type: input
+    id: sem-langues
+    attributes:
+      label: "Sémantique — Langues (Français et/ou autres, préciser)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: sem-attentes
+    attributes:
+      label: "Sémantique — Attentes vis-à-vis de l'ANS (AMOA, publication, autres) + fréquence de mise à jour"
+      placeholder: |
+        Niveau d'attente : assistance à maîtrise d'ouvrage / publication de la ressource / autre (préciser)
+        Fréquence de mise à jour envisagée : mensuelle / annuelle / autre (préciser)
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: rgpd
+    attributes:
+      label: Confirmation RGPD
+      options:
+        - label: "Je confirme n'avoir saisi aucune donnée à caractère personnel dans cette issue."
+          required: true

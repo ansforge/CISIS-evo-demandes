@@ -1,0 +1,92 @@
+name: EBE — sous-issues
+
+# 1. Issue parente « [EBE] » : commente avec un lien vers le formulaire de chaque nature cochée.
+# 2. Issue de section « [EBE-SYNT] / [EBE-SEM] / [EBE-CM] » : la rattache comme sous-issue
+#    de l'issue indiquée dans le champ « Issue parente ».
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+
+jobs:
+  ebe:
+    if: startsWith(github.event.issue.title, '[EBE')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const issue = context.payload.issue;
+            const { owner, repo } = context.repo;
+            const body = issue.body || "";
+
+            // Valeur d'un champ de formulaire : bloc « ### <libellé> » jusqu'au titre suivant.
+            const field = (label) => {
+              const esc = label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+              const m = body.match(new RegExp(`^### ${esc}\\s*\\n+([\\s\\S]*?)(?=\\n### |$)`, "m"));
+              const v = m ? m[1].trim() : "";
+              return v === "_No response_" ? "" : v;
+            };
+
+            const SECTIONS = {
+              "Syntaxique": { template: "ebe-syntaxique.yml", prefix: "EBE-SYNT" },
+              "Sémantique": { template: "ebe-semantique.yml", prefix: "EBE-SEM" },
+              "Connaissance médicale": { template: "ebe-connaissance-medicale.yml", prefix: "EBE-CM" },
+            };
+
+            // ── 1. Issue parente
+            if (issue.title.startsWith("[EBE]")) {
+              const natures = field("Nature du besoin").split(",").map((s) => s.trim()).filter(Boolean);
+              const lines = natures.filter((n) => SECTIONS[n]).map((n) => {
+                const s = SECTIONS[n];
+                const url = `https://github.com/${owner}/${repo}/issues/new?` + new URLSearchParams({
+                  template: s.template,
+                  title: `[${s.prefix}]: ${issue.title.replace(/^\[EBE\]:\s*/, "")}`,
+                  "issue-parente": `#${issue.number}`,
+                }).toString();
+                return `- [ ] **${n}** : [remplir le formulaire](${url})`;
+              });
+              if (lines.length === 0) return;
+              await github.rest.issues.createComment({
+                owner, repo, issue_number: issue.number,
+                body: [
+                  "Merci pour votre demande. **Étape suivante** : décrivez votre besoin dans le ou les formulaires ci-dessous.",
+                  "Chaque formulaire crée une sous-issue, rattachée automatiquement à celle-ci.",
+                  "",
+                  ...lines,
+                ].join("\n"),
+              });
+              return;
+            }
+
+            // ── 2. Issue de section
+            const kind = (issue.title.match(/^\[EBE-(SYNT|SEM|CM)\]/) || [])[1];
+            if (!kind) return;
+            // Étiquettes garanties même si le formulaire ne les a pas appliquées.
+            const LABEL = { SYNT: "Syntaxique", SEM: "Sémantique", CM: "CM" };
+            await github.rest.issues.addLabels({ owner, repo, issue_number: issue.number, labels: ["EBE", LABEL[kind]] });
+            const ref = field("Issue parente").match(/#?(\d+)/);
+            const fail = (msg) => github.rest.issues.createComment({ owner, repo, issue_number: issue.number, body: msg });
+            if (!ref) {
+              await fail("Le numéro de l'issue parente est introuvable. L'équipe CI-SIS rattachera cette issue manuellement.");
+              return;
+            }
+            const parentNumber = Number(ref[1]);
+            let parent;
+            try {
+              parent = (await github.rest.issues.get({ owner, repo, issue_number: parentNumber })).data;
+            } catch (e) {
+              await fail(`L'issue parente #${parentNumber} n'existe pas. L'équipe CI-SIS rattachera cette issue manuellement.`);
+              return;
+            }
+            if (!parent.title.startsWith("[EBE]")) {
+              await fail(`L'issue #${parentNumber} n'est pas une demande « [EBE] ». L'équipe CI-SIS rattachera cette issue manuellement.`);
+              return;
+            }
+            // L'API attend l'identifiant interne (id) de la sous-issue, pas son numéro.
+            await github.request("POST /repos/{owner}/{repo}/issues/{issue_number}/sub_issues", {
+              owner, repo, issue_number: parentNumber, sub_issue_id: issue.id,
+            });

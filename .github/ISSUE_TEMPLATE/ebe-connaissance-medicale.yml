@@ -1,0 +1,63 @@
+name: "(CI-SIS) EBE — Connaissance médicale"
+description: "Étape 2 : besoin de publication de connaissance médicale, en sous-issue d'une demande [EBE]."
+title: "[EBE-CM]: "
+labels: ["EBE", "CM"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Expression de besoin en publication de connaissance médicale — CI-SIS
+
+        Cette issue sera automatiquement rattachée comme **sous-issue** de votre demande générale.
+
+        > [!CAUTION]
+        > **Protection des données personnelles (RGPD)**
+        > Une issue GitHub est **publique**. **Ne renseignez ici aucune donnée à
+        > caractère personnel** (nom, prénom, e-mail nominatif, téléphone), ni pour
+        > vous, ni pour les sponsors ou parties prenantes. Désignez les acteurs par
+        > **organisation** et **rôle** uniquement.
+
+  - type: input
+    id: issue-parente
+    attributes:
+      label: Issue parente
+      description: "Numéro de l'issue « [EBE] » de votre demande générale, par exemple #123. Il est pré-rempli si vous venez du lien proposé dans cette issue."
+      placeholder: "#123"
+    validations:
+      required: true
+
+  # ───────────────────────── SECTION 4 — Connaissance médicale ─────────────────────────
+  - type: markdown
+    attributes:
+      value: |
+        ## 4. Expression de besoin en publication de connaissance médicale
+
+  - type: dropdown
+    id: cm-nature
+    attributes:
+      label: "Connaissance médicale — Nature"
+      multiple: true
+      options:
+        - "Standardisation d'un Guide de Bonnes Pratiques Cliniques (GBPC)"
+        - "Développement d'une bibliothèque CQL"
+        - "Déploiement de bibliothèques CQL en Système d'Aide à la Décision Clinique (SADC) avec CDS Hooks"
+    validations:
+      required: false
+
+  - type: textarea
+    id: cm-cas-usage
+    attributes:
+      label: "Connaissance médicale — Cas d'usage (acteurs, flux, composants ; diagrammes UML attendus)"
+      description: |
+        Cette section sert à donner une **vue globale du besoin**. Le cas d'usage métier doit être décrit avec des **diagrammes de cas d'utilisation UML**, agrémentés d'autres diagrammes UML et/ou d'une description textuelle. La description doit préciser au minimum : les acteurs, les flux entre les acteurs, les composants logiciels.
+        Suivez la [méthode d'élaboration des échanges fonctionnels](https://ansforge.github.io/CISIS-doctrine-gouvernance/pages/docs/elaboration.html). Joignez les diagrammes en images, sans données personnelles.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: rgpd
+    attributes:
+      label: Confirmation RGPD
+      options:
+        - label: "Je confirme n'avoir saisi aucune donnée à caractère personnel dans cette issue."
+          required: true

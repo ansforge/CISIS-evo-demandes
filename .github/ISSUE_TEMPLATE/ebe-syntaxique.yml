@@ -1,0 +1,75 @@
+name: "(CI-SIS) EBE — Besoin syntaxique"
+description: "Étape 2 : description du besoin syntaxique, en sous-issue d'une demande [EBE]."
+title: "[EBE-SYNT]: "
+labels: ["EBE", "Syntaxique"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Expression de besoin syntaxique — CI-SIS
+
+        Cette issue sera automatiquement rattachée comme **sous-issue** de votre demande générale.
+
+        > [!CAUTION]
+        > **Protection des données personnelles (RGPD)**
+        > Une issue GitHub est **publique**. **Ne renseignez ici aucune donnée à
+        > caractère personnel** (nom, prénom, e-mail nominatif, téléphone), ni pour
+        > vous, ni pour les sponsors ou parties prenantes. Désignez les acteurs par
+        > **organisation** et **rôle** uniquement.
+
+  - type: input
+    id: issue-parente
+    attributes:
+      label: Issue parente
+      description: "Numéro de l'issue « [EBE] » de votre demande générale, par exemple #123. Il est pré-rempli si vous venez du lien proposé dans cette issue."
+      placeholder: "#123"
+    validations:
+      required: true
+
+  # ───────────────────────── SECTION 2 — Syntaxique ─────────────────────────
+  - type: markdown
+    attributes:
+      value: |
+        ## 2. Expression de besoin syntaxique
+
+  - type: textarea
+    id: synt-cas-usage
+    attributes:
+      label: "Syntaxique — Cas d'usage"
+      description: |
+        Cette section sert à donner une **vue globale du besoin**. Décrivez le(s) cas d'usage métier dans le(s)quel(s) s'inscrit votre besoin, en particulier :
+        - les **transmissions de contenu** dématérialisées : quel acteur humain produit le contenu, quels acteurs (via un autre composant informatique) le reçoivent ou le consultent ensuite ;
+        - les **actions réalisées via un composant informatique** sur un autre composant informatique.
+
+        Un cas d'usage peut être présenté sous la forme d'une petite histoire qui indique, si possible, quand un élément informatique est utilisé.
+
+        ⚠️ Si les transmissions ou actions restent au sein d'un même composant ou logiciel, il s'agit probablement d'un besoin d'évolution logicielle et non d'interopérabilité.
+    validations:
+      required: true
+
+  - type: textarea
+    id: synt-echanges
+    attributes:
+      label: "Syntaxique — Description des échanges entre systèmes (optionnel)"
+      description: "À partir du(des) cas d’usage métier décrit(s), lister les différents modules des Systèmes d’Information intervenant dans les échanges. Décrire le rôle de chaque module et ses interactions avec les autres modules. Si connus, donner des éléments quantitatifs : indications de volumes, de répartition géographique, de fréquence, etc."
+      placeholder: |
+        Exemple : module « Création de documents médicaux »
+
+        Description d'échanges entre deux modules
+        - Module source :
+        - Module destinataire :
+        - Objectif général :
+        - Principales données transmises :
+        - Prérequis et évènement(s) déclencheur(s) :
+        - Action(s) déclenchée(s) :
+        - Volume des échanges :
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: rgpd
+    attributes:
+      label: Confirmation RGPD
+      options:
+        - label: "Je confirme n'avoir saisi aucune donnée à caractère personnel dans cette issue."
+          required: true
