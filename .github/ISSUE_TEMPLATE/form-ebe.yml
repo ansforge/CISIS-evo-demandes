@@ -12,6 +12,26 @@ body:
         sections correspondant à votre besoin (2 syntaxique, 3 sémantique,
         4 connaissance médicale). Laissez vides les sections non concernées.
 
+        ### Avant de commencer, rassemblez :
+
+        **Pour toutes les demandes**
+        - le nom de l'organisation porteuse, des sponsors et, le cas échéant, des autres parties prenantes ;
+        - les références du projet ou programme national/international dans lequel s'inscrit le besoin (textes de loi, etc.) ;
+        - la référence d'une demande précédente ou en cours d'instruction à l'ANS, si votre demande la complète ;
+        - vos contraintes de délai (jalons projet, échéances réglementaires) ;
+        - les éléments qui justifient votre demande : impacts sur les systèmes d'information, intérêt pour l'écosystème, complexité estimée, risques à ne pas faire.
+
+        **Si votre besoin est syntaxique**
+        - le ou les cas d'usage : qui produit quel contenu, quels acteurs le reçoivent ou le consultent, via quels composants informatiques ;
+        - la liste des modules ou systèmes impliqués dans les échanges et, si vous les connaissez, les volumes et fréquences.
+
+        **Si votre besoin est sémantique**
+        - les informations sur la ressource : unité de production, politique de gestion, licence et modalités d'accès, format actuel, nombre de concepts, niveau de maturité, ressources liées, langues ;
+        - vos attentes vis-à-vis de l'ANS et la fréquence de mise à jour envisagée.
+
+        **Si votre besoin porte sur la connaissance médicale**
+        - les diagrammes UML de cas d'utilisation (acteurs, flux, composants logiciels).
+
         > [!CAUTION]
         > **Protection des données personnelles (RGPD)**
         > Une issue GitHub est **publique**. **Ne renseignez ici aucune donnée à
@@ -98,7 +118,7 @@ body:
       value: |
         ## 2. Expression de besoin syntaxique (à remplir si concerné)
 
-        Si vous remplissez cette section, le cas d'usage et la problématique sont **obligatoires**.
+        Si vous remplissez cette section, le cas d'usage est **obligatoire**.
 
   - type: textarea
     id: synt-cas-usage
