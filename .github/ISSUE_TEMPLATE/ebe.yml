@@ -1,4 +1,4 @@
-name: "(CI-SIS) Expression de besoin d'interopérabilité"
+name: "(CI-SIS) Votre expression de besoin d'interopérabilité"
 description: "Étape 1 : description générale du besoin. Les besoins syntaxique, sémantique ou de connaissance médicale sont décrits ensuite dans des sous-issues."
 title: "[EBE]: "
 labels: ["EBE"]
